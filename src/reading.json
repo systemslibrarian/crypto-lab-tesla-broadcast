@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.17487/RFC4082",
+    "citation": "A. Perrig, D. Song, R. Canetti, J. D. Tygar, B. Briscoe. Timed Efficient Stream Loss-Tolerant Authentication (TESLA): Multicast Source Authentication Transform Introduction. RFC 4082, 2005.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "TESLA protocol introduction",
+    "note": "The published delayed-disclosure authentication protocol reference."
+  },
+  {
+    "doi": "10.17487/RFC2104",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
+    "catalogId": "CL20103",
+    "checkedUtc": "2026-12-21",
+    "label": "HMAC construction",
+    "note": "The keyed-hash authentication construction used by the chain."
+  },
+  {
+    "label": "Ed25519 signatures",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "The signature-function reference for the signed anchor."
+  }
+]
