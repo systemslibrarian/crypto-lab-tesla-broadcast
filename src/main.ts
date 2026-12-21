@@ -8,6 +8,7 @@ import {ReceiverSession} from './tesla/session';
 import {forgeAfterDisclosure} from './attack/spoofer';
 import {receiverForgery} from './attack/shared-key';
 import {airtime} from './bandwidth';
+import {mountTeslaBroadcastChallenge} from './student-challenge';
 
 const root=document.querySelector<HTMLElement>('#exhibit')!;
 root.innerHTML=`
@@ -100,3 +101,17 @@ el('offline').addEventListener('click',async()=>{
  el('offline-out').textContent=`${offline?'TAG VERIFIES — AND ANYONE COULD HAVE MADE IT':'Offline tag rejected'}\nAfter K₂ disclosure, a receiver created a new valid tag for “${forgedMessage}” using only public K₂. The offline checker recomputed F′(K₂) and HMAC: ${offline?'valid':'invalid'}. K₂=${hex(disclosed)}; tag=${hex(tag)}. This does not pass the earlier safe-packet arrival test.`;
 });
 labels();bootstrap().catch(error=>{el('timing-out').textContent=`Initialization failed: ${String(error)}`});
+
+const challenge=document.getElementById('challenge');
+if(challenge){
+ mountTeslaBroadcastChallenge(challenge);
+
+ // Earlier Challenge links in the Crypto Lab catalog used these two names.
+ const openOldLinks=():void=>{
+  if(location.hash!=='#student-adversary'&&location.hash!=='#attack-challenge')return;
+  history.replaceState(null,'',`${location.pathname}${location.search}#challenge`);
+  challenge.scrollIntoView({block:'start'});
+ };
+ openOldLinks();
+ window.addEventListener('hashchange',openOldLinks);
+}

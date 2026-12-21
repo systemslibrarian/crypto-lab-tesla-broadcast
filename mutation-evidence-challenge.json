@@ -1,0 +1,412 @@
+{
+  "recordedAt": "2026-12-22T00:33:32.904Z",
+  "testFile": "src/challenge/clock-bound.test.ts",
+  "sourceSha256": "c9a1ac77e733d3a55ab6b8a9d4db4b05fb7b99d3fb12f030a45f774928f2dd80",
+  "baselineArtifactSha256": "c06c1961b7df0c82bd5bf8b46236ef5c28c0a090b8839bd6fc11b85c209bb74f",
+  "restoredArtifactSha256": "c06c1961b7df0c82bd5bf8b46236ef5c28c0a090b8839bd6fc11b85c209bb74f",
+  "mutations": [
+    {
+      "name": "the acceptance is dropped from the win",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "7f267e7da8b7817541a173a3eddc0f694559fd911e8449639eeb7925365e0b22",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "the new message is dropped from the win",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "22e40799129e9880c3f7bb71e14af01320c78c92dbe8e7afeeb0b8cf318e69c1",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "the rejection by the correct bound is dropped from the win",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "d25518f4f3e196bb847ac6b3597fee1d56021f94b45b6756abd3fe7add21123c",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "arriving in time is enough, whatever the tag is",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "a56faaaedefce3cc93fe6e4fe3a9a22bd7b89c74e0cd0b34fe6f2a4098d2f8c7",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "every message counts as new",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "c2b3e8d77d46219a29b51f02942bdf33be04523789668fd645265f5379f08f93",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "a message of another interval does not count as new",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "5cddbca70a0d60ed1673b9b6fa4094afd88468225c3f030bcec99fa2699af4b9",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "the decision of the correct-bound receiver is ignored",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "e85108335c013a2e5c684d955e9b183151f0d11602ac84a021201d1c7b139e7e",
+      "failedTest": "needs an accepted packet, a new message and a rejection by the correct bound, each on its own"
+    },
+    {
+      "name": "the small-bound receiver uses the true lag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "6ff65c57017e0bc51ae2940cfe4abf19771b6fb92a021843b8bdbf92c2623e0e",
+      "failedTest": "agrees with the OpenSSL fixture and with the decisions worked out by hand"
+    },
+    {
+      "name": "the correct bound is larger than the true lag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "158759684e9136c4feba99bb8238be5f5cdbb87fcbc7895dc7f6fd191c06ffbe",
+      "failedTest": "agrees with the OpenSSL fixture and with the decisions worked out by hand"
+    },
+    {
+      "name": "the receivers do not lag behind the sender",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "0279a3ae78355ac12f16b351aba1ac2bd20cae095282a9ab5764dd3639e755d4",
+      "failedTest": "agrees with the OpenSSL fixture and with the decisions worked out by hand"
+    },
+    {
+      "name": "the receivers check the packet with another key",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "20f0573a16e6702934829af9942380bc613ef4addd9a1d698d98f0284b676ab5",
+      "failedTest": "is won by sending at once in every fresh game, and lost one interval later or with key 1"
+    },
+    {
+      "name": "every packet arrives at the best second",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "144ede38694583cdc857b0f4c5964b3f3e92e417953bec15d45234b65bff0edf",
+      "failedTest": "is won by sending at once in every fresh game, and lost one interval later or with key 1"
+    },
+    {
+      "name": "the packet belongs to another interval",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "397a5cba358d4fcd1798fcef4420499d9f3525e31d6242a289ceab5c04436712",
+      "failedTest": "agrees with the OpenSSL fixture and with the decisions worked out by hand"
+    },
+    {
+      "name": "every game has the same key chain",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "262d772ee1e4d46c5df78da840e55755087e4320a672aa0d74990b37d0704763",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "every game has the same signing key",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "bb921ad7481a30ea0bee42c36561c61adec2b2752fc49c918c047d5de4f22169",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "every game has the same messages",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "532aa197e77b7b21f41c46fa95eb81e3c82847d589487874f9cc2818b862d3ac",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "every game has the same interval length",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "4e9b09752f4ddbc736513156569d51d9c1e4a83247e552cfee9652bdcca35f54",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "every game has the same disclosure delay",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "b53f05dc9ff87eb6d448eaf7ed8ee7427af152079a99f73d683afbbe866f1954",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "every game has the same true lag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "0f262abc96f242993d2ad9e7e6a1dd146b9bbe1bdd43dadf5e3d6f4127789a17",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "the bound is always too small by the same amount",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "170aee75238e0348a9afd6e9558f836d057d2982738542f8f4d9fc8886be0175",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "the sender uses tags of another length",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "3f0ac0b1c3b8abc1c1970937a123186a3183af0cca3c9ca2127d8a6c84f049ce",
+      "failedTest": "starts every game with new keys, messages, schedule and clock values"
+    },
+    {
+      "name": "some interval lengths are missing",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "f80f35260cd5b536378a705b0c04662edc0ecfdde384e10b7f0ecc09d3c8bde9",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "a disclosure delay is longer than the slider of exhibit 3 allows",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "b338e1f9600b30b0b8b8dd2283bf50e4c58783e175669995f960dd498bf38484",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "the true lag can be too small for a bound below it",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "68302b1c02b25b7d9a49410996064b3b936e06f2a157419fa82b89b92154f46a",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "the small bound can be correct",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "50b7e3091b4f2f311dcf40ea17f5d0424685c3528f4086df779a974105193002",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong interval length",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "e0414d4c5bccb7cec1e889bba27895ef73e7c1aac1f8b5b6b7a9e88fb00d45c9",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong disclosure delay",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "2d93caa54ac4a5dc9259e4b3be99377600b94df0cb782b8509082120c1d91582",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong true lag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "d5b1a09c9740940d90e76b7369c691ffd5af5285ab5e3ccd996f759c6ef4cc83",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong small bound",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "48959103f761346e34713864d027f3f4a7ce2904331655dbd040e644be935e8f",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives K2 away",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "ada591bed572b1733eb9d661c6502c78d859b493265f5d7b64cf69aaba319fbc",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "a packet gives its own key away",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "ba2fc156ad20beea81c4157bcd98db9342d764fe042bb0dbebcc867ef068ccf0",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "the clock starts late",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "706297c072ceb400e89a5a46704236cb2be30c8eb67c5ab505bc16a6c6a804d6",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "keys are public one interval too early",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "1056004ded32fc360fd1a592acef1efdaa3a666f158da547080b1021c56b65db",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "packets are sent when their interval begins",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "b2d4751ea01c6052972374e1a83639f3fc5411eb8d8ab72e3fb8c4863d233e20",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "the last second is heard again",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "f54258f0c9d9425d148ac2bf315f66af2e5b9f7724872c90b9c307595d35bf63",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "the second that you listen to is not heard",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "cb52c93b8f41a2cab160fe10f7772b16b045f115e13bc6888453f349868fc0fb",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "packets and keys are out of order",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "e06552d3a67366b3f820a8a33dad62314befc5d9ba50dc83fb08b3c2463f3735",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "the clock never moves",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "e510baaf243a650efb7ca35e1bf0f744d0bfdfddc276eff1573ad18820b885f4",
+      "failedTest": "plays each packet and key once, and only when the clock reaches it"
+    },
+    {
+      "name": "more calls than the page says",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "967103744a2f92d063b983a21e7cd79ac2a6259365ead3c3b530fe0c72da1ac9",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "the limit on calls is not the one on the page",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "597013ff890a48c479b7b0d101145f346e58ed6a1ed8375925ebfeeb42ffae42",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "the packet to spoof is in another interval than the page says",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "97df4b2c6a9b3ee374eb2ad599c7799a33d3a42ee36e1519c2f4f9d868ed3b90",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "the key chain is shorter than the page says",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "bb11565b347e51ef5bc573a9727d38087cbdee7efea4a54fe59bb107cd5aeecb",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "the longest message is not the one on the page",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "b0b1ace7c2c17435c7f1428dac6bf172bb5e7724b14a150f347cff4a836fcd14",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "tags have only 1 byte",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "d774abff6a18c239367576922d8b85a5dbd7406c4e464792405cddecbe71b567",
+      "failedTest": "pins the constants, the draws and the four values that info() discloses"
+    },
+    {
+      "name": "a second before 0 is not named as a wrong number",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "cc4d0f18d2860cf68d7944f27d6464275cae63194227d546367cfdfe6a8b008b",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "the clock can go back",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "a85e94b12b4b9c7ea582cdfe29157a31ab9498d1297b1dd4ba7f0c12e73164f8",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "parts of a second are accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "9684ab950e69ed26c6b67e17cf4a2c921d29782f65e392bde7acf507b3249ee0",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "an argument to info() is ignored",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "5d9578b87e357948202feeac5e71a96dd7fa5f81a4b21b4da1986e94c952bfc4",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "a message that is not bytes is accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "a5891a7fb8edd75ca4f2c3d4130e53ca375220a34e90f6c76bfe02eb16e46791",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "a tag that is not bytes is accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "265c4cd3decbc5e46aa9a7db2a4018a5336c69c4be9dcbdbcccb7d4e168d608f",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "extra values in the answer are ignored",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "af97e7b3aa5b6018a682118bc83f6b4a71a255b3f48f1da25dc3fb54dbf23e60",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "shorter tags are accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "a9bdcf7558260f27a4f50354698cc780d4c226e3af4e191c244030fe4d59aa41",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "longer tags are accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "1c9ce385a088211827af1d6b66ded6f9b6ae7e200e7f07a835eed2b6b327eeee",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "an empty message is accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "8a6b0fdbad200a933fdbb7869817379ce1f2e57e7fdede0a89aa1dc422ea7dc2",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "messages of any length are accepted",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "671f7cb002fc1d33e72766b3e92b46e1170e7b4d53e6e90856e6c7a18a0df3a8",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "bytes that are not text are replaced",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "92ce5c1147fcca4446362c8e93993fdd35e8ff44650e6700a41ef8bf9a1ae443",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "the message is not kept exactly as it was sent",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "a4543b592ddad38dd666f4775cfbc7f9b4c0173a61388e736d5a93e2aada4dda",
+      "failedTest": "stops the game on a wrong answer, a wrong argument, a clock that goes back or too many calls"
+    },
+    {
+      "name": "a late packet is explained as a wrong tag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "6333352eb61c4cb9c4dda8b5665772e6764e09d29634aab0f6e638e237f5660b",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "K2 is called secret at the second it becomes public",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "f97cb57ca783504f5052f967d61d5328af0e0e30470f0d5bfe7ef2dd6dc90d1d",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a repeated packet is not named",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "2023f0414d63741d0524a80180b691c03358638224f08a71bd79d415e096b3e1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a packet that both receivers accept is explained as a win",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "9b9556cad34536eef35d1c7d5ec18cb73f48cb0a814d2edce0c0c533ea475efd",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names another second for the key",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "4cc24f9f2f10ed4d4ddc6449be29e3cc4c0e375c9a18a0289cfad1956f53cef8",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    },
+    {
+      "name": "the record shows another tag",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "64ad30d8cf51ccbc9d31ea96770256c5dd22c4d65f6be842fbc18f5c40fa041d",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    },
+    {
+      "name": "the record shows another message",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "257824a36aedc294194a2e9ac872f0f2230b4f0cdedb791033b6a10a0ed278ad",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    },
+    {
+      "name": "the record has another arrival second",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "89bfdd5ba69a802236fd2a5e61163af1ff972ef7c7f1d68f3c8ca38f0f1ae1f3",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    },
+    {
+      "name": "the record calls every message new",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "403857d11c68b95e4bdda891395525b3a20f5b0947e14af7033bac896d8132b2",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    },
+    {
+      "name": "the record shows one receiver twice",
+      "file": "src/challenge/clock-bound.ts",
+      "artifactSha256": "85f7ccbd61bb3acef2ea01e3c390a19c5ce955272aa2b2762a5e6a2e68aa0ce9",
+      "failedTest": "records the clock values, the packet and both decisions with the result"
+    }
+  ],
+  "allKilled": true
+}

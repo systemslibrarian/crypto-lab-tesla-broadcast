@@ -1,0 +1,52 @@
+{
+  "source": "RFC 4231 section 4.3 (HMAC-SHA-256, test case 2) and RFC 8032 section 7.1 (Ed25519 key of TEST 2). RFC 4082 publishes no test vectors, so the key chain starts from the bytes 00 01 02 ... 1f.",
+  "computed_with": "The OpenSSL 3.0.13 command line: \"openssl dgst -sha256 -mac HMAC -macopt hexkey:<key> -binary\" for every chain key, MAC key and tag, and \"openssl pkeyutl -sign -rawin\" for the anchor. The decisions were worked out by hand from RFC 4082 section 3.5, step 1: x = floor((T + D_t - T_0) / T_int) with T_0 = 0, and safe means x < 2 + d. Neither the lab nor this kit produced any of these values.",
+  "rfc4231_case_2": {
+    "key": "4a656665",
+    "data": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+    "hmac_sha256": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+  },
+  "interval_seconds": 10,
+  "delay_intervals": 2,
+  "true_lag_seconds": 6,
+  "small_bound_seconds": 4,
+  "chain_keys": [
+    "3bd9e5323c2c5942bbad7ecb5ba7c6a309540d839d05eb1f7bbf4689b13b50f7",
+    "87d75583374053dc51e5ccf1a0d6b2e4ecb2cabd34205ebf8901d067e75cb0cb",
+    "218e465919fbe83a1096837cf797f59aa19ee53d59805947a314f32f4199a2a7",
+    "3b0c3febdb53cc35b33e1511a472a4b16ccb56d1bf158b3970e98295d1e3731a",
+    "e508621a726a2da046a8d6b550e57e7355b54fb8a55d23eda1a98c5113914499",
+    "e72edd7531527a20c77f04bfd35c6d47fd3e70e6bb61c586c9c4265903ec473b",
+    "ba9a2cddf57c631556b0f46e51252e5e2360719f24b69ccf2dc30ee12a1e9bbf",
+    "e711546e3faad4c7c4aa756bc26cad6abea8241984a0f6b0839c70ca61c4ef88",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  ],
+  "mac_key_2": "2b21a497975b5bcfa4bc00ffcce3fe15dcae4deec3573a80e9dff375a2028e7e",
+  "sender_packets": [
+    {"interval": 1, "message": "Genuine interval 1: 01010101", "tag": "e9d15022"},
+    {"interval": 2, "message": "Genuine interval 2: 02020202", "tag": "4f5e3c04"},
+    {"interval": 3, "message": "Genuine interval 3: 03030303", "tag": "2904d642"},
+    {"interval": 4, "message": "Genuine interval 4: 04040404", "tag": "c28902c9"},
+    {"interval": 5, "message": "Genuine interval 5: 05050505", "tag": "ade73fb7"},
+    {"interval": 6, "message": "Genuine interval 6: 06060606", "tag": "a5967efd"},
+    {"interval": 7, "message": "Genuine interval 7: 07070707", "tag": "35520ad7"},
+    {"interval": 8, "message": "Genuine interval 8: 08080808", "tag": "f9266fe1"}
+  ],
+  "spoofed_message": "FAKE: reroute the broadcast",
+  "bytes_under_spoofed_tag": "5445534c412d4c41422f7461672f31000000020000001b46414b453a207265726f757465207468652062726f616463617374",
+  "spoofed_tag": "6d867919",
+  "spoofed_tag_with_key_1": "e739bd16",
+  "anchor_text": "TESLA-LAB/anchor/v1:3bd9e5323c2c5942bbad7ecb5ba7c6a309540d839d05eb1f7bbf4689b13b50f7:0:10:2:8",
+  "anchor_public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+  "anchor_signature": "59ea48420b56faffdc5b0d4365ea7ca666c23284f56d9ca5bc2a2db288a8e80ac510e375705a56b710d2b37808303ff2e23b0025cb72e72ecbfaf9e148786b01",
+  "key_2_public_at_second": 40,
+  "decisions": [
+    {"second": 25, "small_bound_x": 2, "small_bound_safe": true, "correct_bound_x": 2, "correct_bound_safe": true},
+    {"second": 39, "small_bound_x": 3, "small_bound_safe": true, "correct_bound_x": 3, "correct_bound_safe": true},
+    {"second": 40, "small_bound_x": 3, "small_bound_safe": true, "correct_bound_x": 4, "correct_bound_safe": false},
+    {"second": 41, "small_bound_x": 3, "small_bound_safe": true, "correct_bound_x": 4, "correct_bound_safe": false},
+    {"second": 42, "small_bound_x": 4, "small_bound_safe": false, "correct_bound_x": 4, "correct_bound_safe": false},
+    {"second": 50, "small_bound_x": 4, "small_bound_safe": false, "correct_bound_x": 5, "correct_bound_safe": false},
+    {"second": 100, "small_bound_x": 9, "small_bound_safe": false, "correct_bound_x": 10, "correct_bound_safe": false}
+  ]
+}

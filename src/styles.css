@@ -18,6 +18,49 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 @media(max-width:640px){.cl-hero{flex-direction:column}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout { margin: 0; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #101923;
+  --student-bg: var(--background);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: #1a2a38;
+  --student-surface-3: #243746;
+  --student-border: var(--border);
+  --student-border-strong: var(--text-dim);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: #1a2a38;
+  --student-ok: var(--good);
+  --student-ok-bg: #10291f;
+  --student-ok-ink: var(--text);
+  --student-warning: #e4c36b;
+  --student-warning-bg: #2a2412;
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: #33191c;
+  --student-alarm-ink: var(--text);
+  --student-display: system-ui, sans-serif;
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  scroll-margin-top: 5rem;
+}
+/* This lab's accessibility test asks axe to decide every contrast check. Axe cannot decide text on
+   a gradient, or text that is only a symbol. So the menu shows the browser's own arrow, and the two
+   result icons are hidden. The words next to each icon say the same. */
+#challenge select { appearance: auto; padding-right: .7rem; background-image: none; }
+#challenge .student-result-icon { display: none; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

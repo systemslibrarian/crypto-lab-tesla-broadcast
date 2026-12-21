@@ -29,3 +29,26 @@ for(const width of [1280,380])test(`production page: reachable states pass WCAG 
   await page.getByRole('button',{name:'Spoof interval 2'}).click();await expect(page.locator('#timing-out')).toContainText('REJECTED');await scan(page);await page.locator('#bound').fill('2');await page.getByRole('button',{name:'Spoof interval 2'}).click();await expect(page.locator('#timing-out')).toContainText('AUTHENTICATED');await scan(page);
   expect(errors).toEqual([]);
 });
+
+// The Challenge: every folded part open, once with a finished batch and once with a run that
+// stopped on an error.
+for(const width of [1280,380])test(`the finished and the stopped Challenge pass WCAG A/AA at ${width}px`,async({page})=>{
+  test.setTimeout(300000);
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('./#challenge');
+  for(const summary of await page.locator('#challenge summary:visible').all())await summary.click();
+  const state=page.locator('#student-state');
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(state).toHaveAttribute('data-state','complete',{timeout:120000});
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page);
+  await page.locator('#student-code').fill('def forge(oracle) -> tuple[bytes, bytes]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(state).toHaveAttribute('data-state','error',{timeout:120000});
+  await expect(state).toContainText('stopped on purpose');
+  await scan(page);
+  expect(errors).toEqual([]);
+});
