@@ -9,6 +9,7 @@ import {forgeAfterDisclosure} from './attack/spoofer';
 import {receiverForgery} from './attack/shared-key';
 import {airtime} from './bandwidth';
 import {mountTeslaBroadcastChallenge} from './student-challenge';
+import {mountExhibitStrip} from './exhibit-strip';
 
 const root=document.querySelector<HTMLElement>('#exhibit')!;
 root.innerHTML=`
@@ -115,3 +116,5 @@ if(challenge){
  openOldLinks();
  window.addEventListener('hashchange',openOldLinks);
 }
+
+mountExhibitStrip();

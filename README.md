@@ -94,12 +94,6 @@ All runs are local to the browser. Work figures shown in the page are either act
 - [Boneh–Shoup v0.6 §14.7](https://toc.cryptobook.us/)
 - [Galileo OSNMA Receiver Guidelines 1.3](https://www.euspa.europa.eu/sites/default/files/2024-03/Galileo_OSNMA_Receiver_Guidelines_v1.3.pdf)
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -128,3 +122,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

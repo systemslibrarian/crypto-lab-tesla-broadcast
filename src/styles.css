@@ -1,7 +1,12 @@
 
-:root{--accent:#69c9ff;--surface:#121e29;--background:#09131c;--border:#557087;--text:#f3f7fb;--text-dim:#b8cbd9;--alarm:#ffadad;--good:#8de5ba;color-scheme:dark;font-family:system-ui,sans-serif}
+:root{--accent:#69c9ff;--surface:#121e29;--background:#09131c;--border:#557087;--control-border:color-mix(in srgb,var(--border) 85%,var(--text-dim));--text:#f3f7fb;--text-dim:#b8cbd9;--alarm:#ffadad;--good:#8de5ba;color-scheme:dark;font-family:system-ui,sans-serif}
 html{background-color:var(--background);color:var(--text)}body{margin:0;background:var(--background);color:var(--text);line-height:1.55}
-#app{width:min(1160px,calc(100% - 2rem));margin:auto;padding-bottom:3rem}
+/* The page's one content column: <main id="app">, the Challenge panel, Further reading, Related demos and the
+   footer all take its left and right edges. */
+.page-column{width:min(1160px,calc(100% - 2rem));margin:0 auto}
+#app{padding-bottom:3rem}
+/* A strip link lands an exhibit's card just under the sticky top bar: the heading it targets sits 1.5rem inside the card. */
+#exhibit section>h2[id]{scroll-margin-top:6.5rem}
 .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem)}.cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;color:var(--text-dim)}.cl-hero-desc{margin:.55rem 0 0;font-size:1rem;line-height:1.5;color:var(--text-dim);max-width:60ch}
@@ -10,11 +15,10 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 #app section,#app details,.card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:1.25rem;margin:1.2rem 0}
 #app h2{font-size:1.3rem;margin:.2rem 0 .8rem}#app p{max-width:76ch}#app button,#app input,#app select{font:inherit}#app button{background:var(--accent);color:#101923;border:2px solid var(--accent);border-radius:8px;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem .3rem .2rem 0}
 #app button:disabled{opacity:.7;cursor:not-allowed}#app input,#app select{background:#09131c;color:var(--text);border:2px solid var(--border);border-radius:6px;padding:.45rem;max-width:100%}#app label{display:block;margin:.5rem 0}
-#app button:focus-visible,#app input:focus-visible,#app select:focus-visible,#app a:focus-visible,summary:focus-visible{outline:3px solid #e4c36b;outline-offset:3px}
-#app a{color:#a6e4ff;text-decoration:underline}#app output,#app .output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0;padding:.7rem;background:#07121b;border:1px solid var(--border);border-radius:6px}
+#app button:focus-visible,#app input:focus-visible,#app select:focus-visible,#app a:not(:where(.exhibit-strip-item)):focus-visible,summary:focus-visible{outline:3px solid #e4c36b;outline-offset:3px}
+#app a:not(:where(.exhibit-strip-item)){color:#a6e4ff;text-decoration:underline}#app output,#app .output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0;padding:.7rem;background:#07121b;border:1px solid var(--border);border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 .alarm{border-left:5px solid #ffadad!important}.good{border-left:5px solid #8de5ba!important}.warn{border-left:5px solid #e4c36b!important}
-.scripture-footer{border-top:1px solid var(--border);color:var(--text-dim);text-align:center;padding:1.5rem 1rem}
 @media(max-width:640px){.cl-hero{flex-direction:column}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -48,8 +52,7 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
   --student-alarm-ink: var(--text);
   --student-display: system-ui, sans-serif;
   box-sizing: border-box;
-  width: min(1160px, calc(100% - 2rem));
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -61,19 +64,95 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 #challenge select { appearance: auto; padding-right: .7rem; background-image: none; }
 #challenge .student-result-icon { display: none; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+/* ---- Exhibit strip ---- */
+/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
+   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
+   Here --control-border is --border mixed 15% toward --text-dim (#647e93): 4.41:1 on the page, 3.98:1 on a cell and
+   3.38:1 on a hovered cell; --border alone falls to 2.77:1 on a hovered cell. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--surface);
   color: var(--text);
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---- The end of the page: Further reading, Related demos, the verse ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

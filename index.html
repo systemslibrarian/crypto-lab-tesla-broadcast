@@ -129,12 +129,23 @@
   })();
 </script>
 
+<div class="page-column">
 <main id="app" tabindex="-1">
 <header class="cl-hero" role="group">
   <div class="cl-hero-main"><h1 class="cl-hero-title">TESLA Broadcast</h1><p class="cl-hero-sub">Timed broadcast authentication · RFC 4082</p><p class="cl-hero-desc">Build a one-way key chain and see how delayed disclosure lets receivers verify HMAC-authenticated broadcasts.</p></div>
   <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">A receiver must know that a key was still secret when a packet arrived. A wrong clock bound makes a valid tag compatible with a forged message.</p></aside>
 </header>
 <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#shared"><span class="exhibit-strip-num" aria-hidden="true">01</span> A shared-key MAC is forgeable by a listener</a></li>
+    <li><a class="exhibit-strip-item" href="#chain"><span class="exhibit-strip-num" aria-hidden="true">02</span> Commit once, reveal later</a></li>
+    <li><a class="exhibit-strip-item" href="#timing"><span class="exhibit-strip-num" aria-hidden="true">03</span> The clock-bound test</a></li>
+    <li><a class="exhibit-strip-item" href="#bandwidth"><span class="exhibit-strip-num" aria-hidden="true">04</span> Bits on the air</a></li>
+    <li><a class="exhibit-strip-item" href="#osnma"><span class="exhibit-strip-num" aria-hidden="true">05</span> An operational adaptation: Galileo OSNMA</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol>
+</nav>
 <div id="exhibit"></div>
 </main>
 <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
@@ -171,5 +182,6 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>
