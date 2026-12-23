@@ -1,11 +1,35 @@
 [
   {
+    "label": "Original TESLA paper",
+    "citation": "A. Perrig, R. Canetti, J. D. Tygar, D. Song. Efficient Authentication and Signing of Multicast Streams over Lossy Channels. Proceedings of the 2000 IEEE Symposium on Security and Privacy, pp. 56–73, 2000.",
+    "doi": "10.1109/SECPRI.2000.848446",
+    "catalogId": "CL30209",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces TESLA for lossy multicast streams: sender authentication, loss robustness and low overhead, bought with loose initial time synchronization and slightly delayed authentication, the trade-off this lab works through."
+  },
+  {
     "doi": "10.17487/RFC4082",
     "citation": "A. Perrig, D. Song, R. Canetti, J. D. Tygar, B. Briscoe. Timed Efficient Stream Loss-Tolerant Authentication (TESLA): Multicast Source Authentication Transform Introduction. RFC 4082, 2005.",
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "label": "TESLA protocol introduction",
     "note": "The published delayed-disclosure authentication protocol reference."
+  },
+  {
+    "label": "Time-synchronization attack on Galileo OSNMA",
+    "citation": "H. Wang, Y. Zhang, Y. Tan, J. He, S. Zhao, N. Xi, Y. Shen. Practical Spoofing Attacks against Galileo OSNMA with Time-Synchronization Manipulation. arXiv preprint 2501.09246, 2025.",
+    "doi": "10.48550/arXiv.2501.09246",
+    "catalogId": "CL35322",
+    "checkedUtc": "2026-12-23",
+    "note": "Moves an OSNMA receiver's local reference time while the receiver still meets its time-synchronization requirement, then replays or forges Galileo signals that pass OSNMA authentication on two commercial and two open-source receivers: a false time assumption, as in Exhibit 3 and the Challenge, on real receivers."
+  },
+  {
+    "label": "MAC and key lengths for TESLA in satellite navigation",
+    "citation": "I. Fernández-Hernández, T. Ashur, V. Rijmen. Analysis and Recommendations for MAC and Key Lengths in Delayed Disclosure GNSS Authentication Protocols. IEEE Transactions on Aerospace and Electronic Systems 57(3), pp. 1827–1839, 2021.",
+    "doi": "10.1109/TAES.2021.3053129",
+    "catalogId": "CL9694",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses how long the MACs and keys of a TESLA protocol for satellite navigation must be when bandwidth is scarce, and finds that in some cases sizes below best-practice guidelines are safe: the tag-length and key-length trade-off of Exhibit 4, in the setting of Exhibit 5."
   },
   {
     "doi": "10.17487/RFC2104",

@@ -67,10 +67,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Time Trust](https://github.com/systemslibrarian/crypto-lab-time-trust) · [Pulse Chain](https://github.com/systemslibrarian/crypto-lab-pulse-chain) · [MAC Race](https://github.com/systemslibrarian/crypto-lab-mac-race) · [Signed Bytes](https://github.com/systemslibrarian/crypto-lab-signed-bytes)
-
 ## Build & Verify
 
 ```sh
@@ -108,10 +104,27 @@ All runs are local to the browser. Work figures shown in the page are either act
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original TESLA paper.** A. Perrig, R. Canetti, J. D. Tygar, D. Song. Efficient Authentication and Signing of Multicast Streams over Lossy Channels. Proceedings of the 2000 IEEE Symposium on Security and Privacy, pp. 56–73, 2000. [doi:10.1109/SECPRI.2000.848446](https://doi.org/10.1109/SECPRI.2000.848446). Introduces TESLA for lossy multicast streams: sender authentication, loss robustness and low overhead, bought with loose initial time synchronization and slightly delayed authentication, the trade-off this lab works through.
 - **TESLA protocol introduction.** A. Perrig, D. Song, R. Canetti, J. D. Tygar, B. Briscoe. Timed Efficient Stream Loss-Tolerant Authentication (TESLA): Multicast Source Authentication Transform Introduction. RFC 4082, 2005. [doi:10.17487/RFC4082](https://doi.org/10.17487/RFC4082). The published delayed-disclosure authentication protocol reference.
+- **Time-synchronization attack on Galileo OSNMA.** H. Wang, Y. Zhang, Y. Tan, J. He, S. Zhao, N. Xi, Y. Shen. Practical Spoofing Attacks against Galileo OSNMA with Time-Synchronization Manipulation. arXiv preprint 2501.09246, 2025. [doi:10.48550/arXiv.2501.09246](https://doi.org/10.48550/arXiv.2501.09246). Moves an OSNMA receiver's local reference time while the receiver still meets its time-synchronization requirement, then replays or forges Galileo signals that pass OSNMA authentication on two commercial and two open-source receivers: a false time assumption, as in Exhibit 3 and the Challenge, on real receivers.
+- **MAC and key lengths for TESLA in satellite navigation.** I. Fernández-Hernández, T. Ashur, V. Rijmen. Analysis and Recommendations for MAC and Key Lengths in Delayed Disclosure GNSS Authentication Protocols. IEEE Transactions on Aerospace and Electronic Systems 57(3), pp. 1827–1839, 2021. [doi:10.1109/TAES.2021.3053129](https://doi.org/10.1109/TAES.2021.3053129). Analyses how long the MACs and keys of a TESLA protocol for satellite navigation must be when bandwidth is scarce, and finds that in some cases sizes below best-practice guidelines are safe: the tag-length and key-length trade-off of Exhibit 4, in the setting of Exhibit 5.
 - **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication construction used by the chain.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference for the signed anchor.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/)
+- [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/)
+- [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/)
+
+<!-- END GENERATED RELATED DEMOS -->

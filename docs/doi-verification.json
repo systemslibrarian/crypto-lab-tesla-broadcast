@@ -123,6 +123,68 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc8032",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    },
+    {
+      "doi": "10.1109/SECPRI.2000.848446",
+      "title": "Efficient authentication and signing of multicast streams over lossy channels",
+      "authors": [
+        "Adrian Perrig",
+        "Ran Canetti",
+        "J. D. Tygar",
+        "Dawn Xiaodong Song"
+      ],
+      "year": 2000,
+      "venue": "Proceedings of the 2000 IEEE Symposium on Security and Privacy (S&P 2000)",
+      "pages": "56–73",
+      "publisher": "IEEE",
+      "catalogId": "CL30209",
+      "citation": "A. Perrig, R. Canetti, J. D. Tygar, D. Song. Efficient Authentication and Signing of Multicast Streams over Lossy Channels. Proceedings of the 2000 IEEE Symposium on Security and Privacy, pp. 56–73, 2000.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/secpri.2000.848446",
+      "identityStatus": "OpenAlex title, DOI and first author Adrian Perrig match the Master Catalog row, which has no year. The note keeps to the OpenAlex abstract.",
+      "bibliographicDiscrepancy": "OpenAlex gives publication year 2002 (publication date 2002-11-07). The DOI names the proceedings of the 2000 IEEE Symposium on Security and Privacy, as the catalog's venue field says, so the citation gives 2000."
+    },
+    {
+      "doi": "10.48550/arXiv.2501.09246",
+      "title": "Practical Spoofing Attacks against Galileo OSNMA with Time-Synchronization Manipulation",
+      "authors": [
+        "Haiyang Wang",
+        "Yuanyu Zhang",
+        "Yangke Tan",
+        "Ji He",
+        "S. Zhao",
+        "Ning Xi",
+        "Yulong Shen"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "catalogId": "CL35322",
+      "citation": "H. Wang, Y. Zhang, Y. Tan, J. He, S. Zhao, N. Xi, Y. Shen. Practical Spoofing Attacks against Galileo OSNMA with Time-Synchronization Manipulation. arXiv preprint 2501.09246, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2501.09246",
+      "identityStatus": "OpenAlex title, year 2025 and first author Haiyang Wang match the Master Catalog row, which lists no DOI. OpenAlex lists no published version, so the arXiv DOI is used. The note keeps to the OpenAlex abstract.",
+      "bibliographicDiscrepancy": "OpenAlex spells the fifth author's given name Shuangtrui; the citation gives the initial only."
+    },
+    {
+      "doi": "10.1109/TAES.2021.3053129",
+      "title": "Analysis and Recommendations for MAC and Key Lengths in Delayed Disclosure GNSS Authentication Protocols",
+      "authors": [
+        "Ignacio Fernández-Hernández",
+        "Tomer Ashur",
+        "Vincent Rijmen"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+      "volume": "57",
+      "issue": "3",
+      "pages": "1827–1839",
+      "publisher": "IEEE",
+      "catalogId": "CL9694",
+      "citation": "I. Fernández-Hernández, T. Ashur, V. Rijmen. Analysis and Recommendations for MAC and Key Lengths in Delayed Disclosure GNSS Authentication Protocols. IEEE Transactions on Aerospace and Electronic Systems 57(3), pp. 1827–1839, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/taes.2021.3053129",
+      "identityStatus": "OpenAlex title, year 2021 and first author Ignacio Fernández-Hernández match the Master Catalog row. The note keeps to the OpenAlex abstract."
     }
   ]
 }
