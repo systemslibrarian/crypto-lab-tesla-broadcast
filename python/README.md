@@ -44,6 +44,10 @@ delay) and new clock values.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 In these results, i = 2 is the interval of your packet and d is the disclosure delay. The number x is
 the latest interval that the sender can be in, by a receiver's own clock and bound. A receiver accepts
 a packet only when x is below i + d.
@@ -54,6 +58,7 @@ a packet only when x is below i + d.
 - `solutions/`: one worked answer. Try it yourself first.
 - `oracle.py`: the sender, the clock, the two receivers and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
